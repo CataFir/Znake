@@ -111,7 +111,7 @@
             // Out of bound condition
             gameOver = true;
             GameOverSound.play();
-            alert("Game Over \n\n Your score: " + BestScore + "\n\nClick OK to restart");
+            alert("Game Over \n\n Your score: " + count + "\n\nClick OK to restart");
             window.location.reload();
         }
 
@@ -128,7 +128,7 @@
                 // Snake eats own body
                 gameOver = true;
                 GameOverSound.play();
-                alert("Game Over \n\n Your score: " + BestScore + "\n\nClick OK to restart");
+                alert("Game Over \n\n Your score: " + count + "\n\nClick OK to restart");
                 window.location.reload();
             }
         }
@@ -184,4 +184,5 @@
         
         //in y coordinates.
         foodY = Math.floor(Math.random() * total_row) * blockSize; 
+
     }
