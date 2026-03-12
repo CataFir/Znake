@@ -1,4 +1,7 @@
+    //Score
     let count = 0;
+    let BestScore = 0;
+
     let blockSize = 25;
     let total_row = 17; //total row number
     let total_col = 17; //total column number
@@ -7,6 +10,8 @@
 
     let snakeX = blockSize * 5;
     let snakeY = blockSize * 5;
+
+    let isPaused = false;
 
     // Set the total number of rows and columns
     let speedX = 0;  //speed of snake in x coordinate.
@@ -36,7 +41,13 @@
         placeFood();
         document.addEventListener("keyup", changeDirection);  //for movements
         // Set snake speed
-        setInterval(update, 1000 / 10);
+        setInterval(update, 1000 / 6);
+        let SavedData = localStorage.getItem('SavedScore');
+        if (SavedData) 
+        {
+            BestScore = JSON.parse(SavedData);
+        }
+        document.getElementById("score").innerText = BestScore;
     }
 
     function update() 
@@ -45,6 +56,8 @@
         {
             return;
         }
+
+        if (isPaused) return;
 
         // Background of a Game
         context.fillStyle = "rgb(189, 194, 199)";
@@ -60,7 +73,7 @@
             EatSound.play();
             placeFood();
             count++;
-        }   
+        }
 
         // body of snake will grow
         for (let i = snakeBody.length - 1; i > 0; i--) 
@@ -89,10 +102,16 @@
             || snakeY < 0 
             || snakeY > total_row * blockSize) 
         { 
+            if(BestScore < count)
+                {
+                    BestScore = count;
+                    localStorage.setItem('SavedScore', JSON.stringify(BestScore));
+                }
+
             // Out of bound condition
             gameOver = true;
             GameOverSound.play();
-            alert("Game Over \n\n Click OK to restart");
+            alert("Game Over \n\n Your score: " + count + "\n\nClick OK to restart");
             window.location.reload();
         }
 
@@ -100,13 +119,26 @@
         {
             if (snakeX == snakeBody[i][0] && snakeY == snakeBody[i][1]) 
             { 
+                if(BestScore < count)
+                {
+                    BestScore = count;
+                    localStorage.setItem('SavedScore', JSON.stringify(BestScore));
+                }
+
                 // Snake eats own body
                 gameOver = true;
                 GameOverSound.play();
-                alert("Game Over \n\n Click OK to restart");
+                alert("Game Over \n\n Your score: " + count + "\n\nClick OK to restart");
                 window.location.reload();
             }
         }
+
+        const btn = document.getElementById('pauseBtn');
+        btn.addEventListener('click', () => 
+        {
+            isPaused = !isPaused; // Переключает состояние
+            btn.textContent = isPaused ? 'Продолжить' : 'Пауза';
+        });
     }
 
     // Movement of the Snake - We are using addEventListener
@@ -137,6 +169,11 @@
             speedX = 1;
             speedY = 0;
         }
+
+        if (e.code == "SpaceBar")
+        {
+            isPaused = !isPaused;
+        }
     }
 
     // Randomly place food
@@ -147,4 +184,5 @@
         
         //in y coordinates.
         foodY = Math.floor(Math.random() * total_row) * blockSize; 
+
     }

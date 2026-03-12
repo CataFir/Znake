@@ -8,6 +8,7 @@
     <title>Znake</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="script.js"></script>
+    <link rel="icon" href="icon.png" type="image/x-icon">
 </head>
 
 <body>
@@ -15,9 +16,14 @@
         <div class="geeks">
             ------------Znake------------
         </div>
-        <span id="counter">0</span>
+        <div>( Best score: <span id="score">0</span> ) ( Score: <span id="counter">0</span> )</div>
     </h1>
     <canvas id="board"></canvas>
+
+    <div>
+        Spacebar to Pause <br>
+        <button id="pauseBtn">Пауза</button>
+    </div>
 
     <script src="Znake.js"></script>
 </body>
